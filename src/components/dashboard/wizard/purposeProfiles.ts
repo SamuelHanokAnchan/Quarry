@@ -22,7 +22,7 @@ export const PURPOSE_PROFILES: Record<string, PurposeProfile> = {
     defaultRegion: "Global",
   },
   "Academic research": {
-    recommendedTypes: ["Text", "CSV", "PDF collections"],
+    recommendedTypes: ["Text", "Hybrid"],
     recommendedFormats: ["CSV", "PDF", "Word"],
     followUpLabel: "Do you need sources cited?",
     followUpOptions: ["Yes, with citations", "No, just the data"],
@@ -30,7 +30,7 @@ export const PURPOSE_PROFILES: Record<string, PurposeProfile> = {
     defaultRegion: "Global",
   },
   Marketing: {
-    recommendedTypes: ["Text", "CSV"],
+    recommendedTypes: ["Text"],
     recommendedFormats: ["CSV", "Excel", "JSON"],
     followUpLabel: "What tone should it lean toward?",
     followUpOptions: ["Mostly positive", "Realistic mix", "Mostly negative", "Doesn't matter"],
@@ -38,7 +38,7 @@ export const PURPOSE_PROFILES: Record<string, PurposeProfile> = {
     defaultRegion: "North America",
   },
   "Software testing": {
-    recommendedTypes: ["SQL database", "CSV", "JSON"],
+    recommendedTypes: ["Text", "Hybrid"],
     recommendedFormats: ["CSV", "JSON", "SQL"],
     followUpLabel: "Should it include edge cases?",
     followUpOptions: ["Nulls & blanks", "Duplicates", "Malformed rows", "Clean data only"],
@@ -46,7 +46,7 @@ export const PURPOSE_PROFILES: Record<string, PurposeProfile> = {
     defaultRegion: "Not important",
   },
   "Business analytics": {
-    recommendedTypes: ["CSV", "Excel", "SQL database"],
+    recommendedTypes: ["Text"],
     recommendedFormats: ["Excel", "CSV", "SQL"],
     followUpLabel: "What time range matters most?",
     followUpOptions: ["Last 12 months", "Last 5 years", "All available history", "Doesn't matter"],
@@ -54,7 +54,7 @@ export const PURPOSE_PROFILES: Record<string, PurposeProfile> = {
     defaultRegion: "Global",
   },
   "Database population": {
-    recommendedTypes: ["SQL database", "JSON", "CSV"],
+    recommendedTypes: ["Text"],
     recommendedFormats: ["SQL", "JSON", "CSV"],
     followUpLabel: "Should records look realistic or randomized?",
     followUpOptions: ["Realistic & consistent", "Fully randomized", "Doesn't matter"],
@@ -62,7 +62,7 @@ export const PURPOSE_PROFILES: Record<string, PurposeProfile> = {
     defaultRegion: "Global",
   },
   "Internal company use": {
-    recommendedTypes: ["Excel", "CSV", "Hybrid"],
+    recommendedTypes: ["Text", "Hybrid"],
     recommendedFormats: ["Excel", "CSV", "PDF"],
     followUpLabel: "Who's the primary audience?",
     followUpOptions: ["Leadership / exec summary", "Analysts / technical team", "Whole company"],

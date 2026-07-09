@@ -18,11 +18,28 @@ export default function StepReview({
     { label: "Description", value: data.description || "—", step: 1 },
     { label: "Purpose", value: data.purpose ?? "—", step: 2 },
     { label: "Dataset type", value: data.datasetType ?? "—", step: 2 },
-    { label: "Output format", value: data.outputFormat ?? "—", step: 2 },
+    { label: "Output format", value: data.outputFormat.length > 0 ? data.outputFormat.join(", ") : "—", step: 2 },
     { label: "Record count", value: data.recordCount ?? "—", step: 2 },
     ...(profile && data.followUp
       ? [{ label: profile.followUpLabel, value: data.followUp, step: 2 }]
       : []),
+    // Advanced fields are all optional — only show the ones actually set.
+    ...(data.qualityTier ? [{ label: "Quality tier", value: data.qualityTier, step: 2 }] : []),
+    ...(data.verification ? [{ label: "Verification", value: data.verification, step: 2 }] : []),
+    ...(data.missingDataTolerance
+      ? [{ label: "Missing data", value: data.missingDataTolerance, step: 2 }]
+      : []),
+    ...(data.duplicateHandling
+      ? [{ label: "Duplicate handling", value: data.duplicateHandling, step: 2 }]
+      : []),
+    ...(data.usageRights ? [{ label: "Usage rights", value: data.usageRights, step: 2 }] : []),
+    ...(data.sourceRestrictions
+      ? [{ label: "Source restrictions", value: data.sourceRestrictions, step: 2 }]
+      : []),
+    ...(data.syntheticTolerance
+      ? [{ label: "Synthetic data", value: data.syntheticTolerance, step: 2 }]
+      : []),
+    ...(data.aiLabeling ? [{ label: "AI content labeling", value: data.aiLabeling, step: 2 }] : []),
     { label: "Existing data", value: data.file?.name ?? "None attached", step: 3 },
   ];
 
