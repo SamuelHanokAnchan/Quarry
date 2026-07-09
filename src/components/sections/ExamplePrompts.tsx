@@ -3,9 +3,9 @@ import Reveal from "../Reveal";
 import SectionHeading from "../SectionHeading";
 
 const PROMPTS = [
-  "I need 50,000 customer reviews for German restaurants.",
+  "I need 50,000 labeled images for a defect-detection model.",
   "I need an SQL database of realistic employees.",
-  "I need a dataset of dog and cat images categorized by breed.",
+  "I need voice recordings labeled by speaker emotion for an audio model.",
   "I need product information from European e-commerce websites.",
 ];
 

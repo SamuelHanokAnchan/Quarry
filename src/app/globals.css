@@ -53,3 +53,61 @@ body {
   mask-composite: exclude;
   pointer-events: none;
 }
+
+/* Keeps scrolling functional but hides the track/thumb, since a visible
+   scrollbar reads as unfinished chrome inside an app shell. */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Recommended-option ring: a thin comet of accent color chasing around the
+   border, to mark choices Quarry suggests based on earlier answers without
+   hiding or disabling anything else. Settles once the option is selected.
+
+   Important: animate the gradient's angle (a custom property), never
+   `transform: rotate()` the element itself. Pills are capsules, not
+   circles — rotating the whole masked shape swings its corners outside
+   the button's own bounds. Animating the angle keeps the sweep locked
+   inside the fixed ring regardless of the shape's aspect ratio. */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.recommended-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.recommended-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0%,
+    var(--accent) 12%,
+    transparent 28%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: recommended-spin 2.8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes recommended-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}

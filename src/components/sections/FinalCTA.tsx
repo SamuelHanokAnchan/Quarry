@@ -43,7 +43,7 @@ export default function FinalCTA() {
 
         <Reveal delay={0.15}>
           <motion.a
-            href="#get-started"
+            href="/dashboard"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             className="group mt-10 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-background"
